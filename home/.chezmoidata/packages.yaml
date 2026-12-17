@@ -11,6 +11,7 @@ packages:
       - gum # TUI for `make`
       - jq
       - mise
+      - opencode # AI coding agent for the terminal
       - ripgrep
       - starship
       - tea # Gitea CLI: issues and PRs on the homelab Gitea
@@ -22,6 +23,7 @@ packages:
       - google-chrome
       - grammarly-desktop
       - maccy
+      - opencode-desktop # desktop client for opencode; updates itself
       - orbstack # Docker engine + docker/orb CLIs
       - proxyman
       - sf-symbols
