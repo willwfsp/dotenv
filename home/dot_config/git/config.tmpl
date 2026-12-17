@@ -33,3 +33,7 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
+# Private hosts, such as the homelab, stay out of this public repo: `tea login add --git-credentials`
+# writes to this file, and its lines go to the local one.
+[include]
+	path = ~/.config/git/local
