@@ -17,7 +17,6 @@ packages:
       - tea # Gitea CLI: issues and PRs on the homelab Gitea
     casks:
       - 1password
-      - 1password-cli # op: agents read the GitHub bot key from 1Password
       - claude-code
       - font-fira-code
       - fork
