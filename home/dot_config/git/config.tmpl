@@ -33,7 +33,6 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
-# Private hosts, such as the homelab, stay out of this public repo: `tea login add --git-credentials`
-# writes to this file, and its lines go to the local one.
-[include]
-	path = ~/.config/git/local
+# What is only for this Mac, such as a private host, stays out of this public repo: it goes in ~/.gitconfig,
+# which Git reads after this file. `git config --global` writes there too. An include would not do: the
+# sandbox of a coding agent cannot read the included file, and then every git command fails.
