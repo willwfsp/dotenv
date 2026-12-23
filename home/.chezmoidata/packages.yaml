@@ -8,6 +8,7 @@ packages:
       - fzf
       - gh
       - git
+      - gitea-cli # `gt`: T3 Code uses it for PRs on the homelab Gitea
       - gum # TUI for `make`
       - jq
       - mise
@@ -17,6 +18,8 @@ packages:
       - tea # Gitea CLI: issues and PRs on the homelab Gitea
     casks:
       - 1password
+      - antigravity # Google agent orchestration app (Antigravity 2); updates itself
+      - antigravity-cli # terminal interface for Antigravity agents
       - claude-code
       - font-fira-code
       - fork

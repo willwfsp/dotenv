@@ -1,0 +1,12 @@
+# The agent plugins, pinned to the commit of a release. Both agents install them from this copy, so an
+# update only arrives by changing the commit here.
+[".local/share/agent-plugins/superpowers"]
+    type = "archive"
+    url = "https://github.com/obra/superpowers/archive/522986dabe61efd8bee711a6ffe30df679cf6195.tar.gz"
+    stripComponents = 1
+    exact = true
+[".local/share/agent-plugins/compound-engineering"]
+    type = "archive"
+    url = "https://github.com/EveryInc/compound-engineering-plugin/archive/6ac8fc35e542f97f803031191513d17d99ba4999.tar.gz"
+    stripComponents = 1
+    exact = true

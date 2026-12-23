@@ -1,0 +1,13 @@
+#!/bin/bash
+# Loads the hourly quota log. Re-runs when its schedule changes.
+# plist: {{ include "Library/private_LaunchAgents/io.github.willwfsp.agent-quota.plist.tmpl" | sha256sum }}
+set -uo pipefail
+
+label=io.github.willwfsp.agent-quota
+launchctl bootout "gui/$UID/$label" 2>/dev/null
+for _ in 1 2 3; do
+  launchctl bootstrap "gui/$UID" "$HOME/Library/LaunchAgents/$label.plist" && exit 0
+  sleep 1
+done
+echo "WARNING: the quota log is not scheduled, see above." >&2
+exit 0
