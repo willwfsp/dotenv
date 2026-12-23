@@ -1,0 +1,4 @@
+#!/bin/bash
+# Antigravity writes to this file too (trusted folders), so only the permissions come from here.
+# Paper's tools run without asking; every other MCP tool asks.
+exec /usr/bin/jq -n '(input? // {}) | .permissions.allow = ["mcp(paper/*)"]'

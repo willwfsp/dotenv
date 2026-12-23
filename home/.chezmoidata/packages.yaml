@@ -8,20 +8,25 @@ packages:
       - fzf
       - gh
       - git
+      - gitea-cli # `gt`: T3 Code uses it for PRs on the homelab Gitea
       - gum # TUI for `make`
       - jq
       - mise
+      - opencode # AI coding agent for the terminal
       - ripgrep
       - starship
       - tea # Gitea CLI: issues and PRs on the homelab Gitea
     casks:
       - 1password
+      - antigravity # Google agent orchestration app (Antigravity 2); updates itself
+      - antigravity-cli # terminal interface for Antigravity agents
       - claude-code
       - font-fira-code
       - fork
       - google-chrome
       - grammarly-desktop
       - maccy
+      - opencode-desktop # desktop client for opencode; updates itself
       - orbstack # Docker engine + docker/orb CLIs
       - proxyman
       - sf-symbols

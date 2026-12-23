@@ -60,7 +60,7 @@ runs. Type to filter, Enter to run, Esc to quit. It uses [fzf](https://github.co
 | `make diff` | Preview changes before applying |
 | `make apply` | Apply the repo to `$HOME` |
 | `chezmoi edit ~/.config/zsh/.zshrc` | Edit a managed file (source and target) |
-| `chezmoi re-add` | Pull changes an app made to a managed file (VS Code, Warp, Claude) back into the repo |
+| `chezmoi re-add` | Pull changes an app made to a managed file (VS Code, Warp) back into the repo. Not for `~/.claude/settings.json`, which is a template: edit its source |
 | `make ios` | Turn on the iOS profile (xcodes, aria2, Tuist) |
 | `make doctor` | Health checks |
 
@@ -72,7 +72,10 @@ home/                            chezmoi source state (.chezmoiroot)
   .chezmoidata/                  package and extension lists
   dot_config/zsh/                zsh: .zshenv, .zprofile, .zshrc, plugins, functions/, conf.d/
   dot_config/{git,gh,mise}/      tool configs
-  dot_claude/                    global Claude Code config
+  dot_agents/AGENTS.md           global rules, read by every coding agent
+  dot_claude/, dot_gemini/       Claude Code and Antigravity config
+  .chezmoiexternal.toml          agent plugins, pinned to a commit
+  dot_local/bin/quota.sh         hourly log of what is left of the AI subscriptions
   run_onchange_*                 scripts that re-run when their inputs change
 ```
 
@@ -83,6 +86,13 @@ home/                            chezmoi source state (.chezmoiroot)
 - `.zshrc` (interactive shells only) loads history, plugins via antidote (`.zsh_plugins.txt`), fzf, mise and starship.
 - Functions: one file per function in `functions/`, autoloaded on first use.
 - Aliases and small snippets: `conf.d/*.zsh`.
+
+### Coding agents
+
+- The rules live in `~/.agents/AGENTS.md`. `~/.claude/CLAUDE.md` imports it and `~/.gemini/AGENTS.md` links to it.
+- `run_onchange_after_50-agents.sh` installs the plugins (off), the Paper MCP and the Graphify skill in both agents.
+  To update a plugin, change its commit in `.chezmoiexternal.toml`.
+- `quota.sh` writes to `~/Library/Logs/agent-quota.csv` every hour, from a LaunchAgent.
 
 ## Remote access
 

@@ -1,0 +1,14 @@
+# The old agent workflow. Deleting it from this repo alone would leave it in $HOME.
+.claude/agents/builder.md
+.claude/agents/planner.md
+.claude/skills/branch-setup
+.claude/skills/build-work
+.claude/skills/create-pull-request
+.claude/skills/grill
+.claude/skills/issue-context
+.claude/skills/issue-sync
+.claude/skills/plan-work
+.claude/skills/split-tasks
+.claude/skills/task-ledger
+.claude/skills/tracker
+.claude/skills/write-plan
