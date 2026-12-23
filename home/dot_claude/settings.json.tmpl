@@ -22,20 +22,6 @@
       }
     }
   },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "case \"$CLAUDE_CODE_ENTRYPOINT\" in sdk*|t3-code) '{{ .chezmoi.homeDir }}/.local/share/mise/shims/plannotator' t3-hook;; esac",
-            "timeout": 10
-          }
-        ]
-      }
-    ]
-  },
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high"
