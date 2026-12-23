@@ -8,6 +8,7 @@ For any coding agent on this machine. A project's own `AGENTS.md` or `CLAUDE.md`
   does, why the choice matters and what the market standard is. Then give options and a recommendation.
 - Reply in Brazilian Portuguese. Write code, commits, issues and docs in the project's language.
 - Name an issue or pull request by what it is about, then its number. Never the number alone.
+- While a Plannotator page waits for the owner, end every message with its link, alone on the last line.
 
 ## Working
 - Start changing things only after the owner approves the plan. A question is not an approval.
