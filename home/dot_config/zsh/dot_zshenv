@@ -8,6 +8,11 @@ export XDG_STATE_HOME="$HOME/.local/state"
 export EDITOR="code --wait"
 export VISUAL="$EDITOR"
 
+# Plannotator: nothing leaves this machine, it spends no AI quota, and it opens no browser here.
+export PLANNOTATOR_SHARE=disabled PLANNOTATOR_AI=disabled PLANNOTATOR_JINA=0
+export PLANNOTATOR_UPDATE_CHECK=0 PLANNOTATOR_BROWSER=none
+export NO_ANON_PING=1 DO_NOT_TRACK=1
+
 # Login shells set PATH in .zprofile instead, because /etc/zprofile's path_helper
 # would reorder anything set here.
 [[ -o login ]] || source "$ZDOTDIR/lib/path.zsh"

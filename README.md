@@ -92,6 +92,9 @@ home/                            chezmoi source state (.chezmoiroot)
 - The rules live in `~/.agents/AGENTS.md`. `~/.claude/CLAUDE.md` imports it and `~/.gemini/AGENTS.md` links to it.
 - `run_onchange_after_50-agents.sh` installs the plugins (off), the Paper MCP and the Graphify skill in both agents.
   To update a plugin, change its commit in `.chezmoiexternal.toml`.
+- Plannotator opens a plan as a page for the iPhone, through Tailscale. Its hook in `dot_claude/settings.json.tmpl` sends the
+  comments back to the T3 Code thread. T3 needs a sign-in once every 30 days:
+  `plannotator t3 login --url <the MCP URL, from T3 Code, Settings, Environments>`.
 - `quota.sh` writes to `~/Library/Logs/agent-quota.csv` every hour, from a LaunchAgent.
 
 ## Remote access
