@@ -74,7 +74,6 @@ home/                            chezmoi source state (.chezmoiroot)
   dot_config/{git,gh,mise}/      tool configs
   dot_agents/AGENTS.md           global rules, read by every coding agent
   dot_claude/, dot_gemini/       Claude Code and Antigravity config
-  .chezmoiexternal.toml          agent plugins, pinned to a commit
   dot_local/bin/quota.sh         hourly log of what is left of the AI subscriptions
   run_onchange_*                 scripts that re-run when their inputs change
 ```
@@ -90,8 +89,7 @@ home/                            chezmoi source state (.chezmoiroot)
 ### Coding agents
 
 - The rules live in `~/.agents/AGENTS.md`. `~/.claude/CLAUDE.md` imports it and `~/.gemini/AGENTS.md` links to it.
-- `run_onchange_after_50-agents.sh` installs the plugins (off), the Paper MCP and the Graphify skill in both agents.
-  To update a plugin, change its commit in `.chezmoiexternal.toml`.
+- `run_onchange_after_50-agents.sh` installs the Paper MCP and the Graphify skill in both agents.
 - Plannotator opens a plan as a page for the iPhone: `plannotator annotate <file> --gate --tailscale`, in the background of the
   thread. Its hook for T3 Code is left out, because it ignores `--tailscale`.
 - `quota.sh` writes to `~/Library/Logs/agent-quota.csv` every hour, from a LaunchAgent.
