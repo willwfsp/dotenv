@@ -1,36 +1,16 @@
 #!/bin/bash
-# Installs the agents' plugins, MCP servers and skills. Re-runs when this file or a pinned version changes.
-# plugins: {{ include ".chezmoiexternal.toml" | sha256sum }}
+# Installs the agents' MCP servers and skills. Re-runs when this file or a pinned version changes.
 # mise:    {{ include "dot_config/mise/config.toml.tmpl" | sha256sum }}
 # A failed step doesn't stop the others or the rest of `chezmoi apply`.
 set -uo pipefail
 
 export PATH="/opt/homebrew/bin:$PATH"
-plugins="$HOME/.local/share/agent-plugins"
 failed=()
 
-# The plugins stay installed and off. A project turns one on.
 if command -v claude >/dev/null; then
-  claude_plugin() { # <folder> <plugin@marketplace>
-    claude plugin marketplace add "$plugins/$1" >/dev/null &&
-      claude plugin install "$2" --scope user >/dev/null &&
-      claude plugin disable "$2" --scope user >/dev/null
-  }
-  claude_plugin superpowers superpowers@superpowers-dev || failed+=("Claude Code: superpowers")
-  claude_plugin compound-engineering compound-engineering@compound-engineering-plugin ||
-    failed+=("Claude Code: compound-engineering")
-
   claude mcp get paper >/dev/null 2>&1 ||
     claude mcp add --scope user --transport http paper http://127.0.0.1:29979/mcp >/dev/null ||
     failed+=("Claude Code: paper")
-fi
-
-# Antigravity turns a plugin on or off for the whole machine, not per project.
-if command -v agy >/dev/null; then
-  for name in superpowers compound-engineering; do
-    { agy plugin install "$plugins/$name" && agy plugin disable "$name"; } >/dev/null ||
-      failed+=("Antigravity: $name")
-  done
 fi
 
 # Graphify's installer also writes to ~/.claude/CLAUDE.md, which is managed here. So it runs in a
